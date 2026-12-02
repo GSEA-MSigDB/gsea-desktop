@@ -15,6 +15,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import edu.mit.broad.xbench.core.api.Application;
+import xapps.gsea.GseaFijiTabsApplicationFrame;
 
 /**
  * Downloads a single HTTP(S) URL, showing a Swing progress dialog (with cancel support, via the
@@ -41,8 +42,10 @@ public class HttpDownloadCommand {
     public static InputStream retrieveAsInputStream(URL url) throws IOException {
         String fileName = FilenameUtils.getName(url.getPath());
         klog.info("File download started.  Retrieving {} from {}...", fileName, url);
+        String currVersion = GseaFijiTabsApplicationFrame.buildProps.getProperty("build.version", "not_found");
 
         URLConnection connection = url.openConnection();
+        connection.setRequestProperty("GSEA-Client-Version", currVersion);
         connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
         InputStream rawStream = connection.getInputStream();
 

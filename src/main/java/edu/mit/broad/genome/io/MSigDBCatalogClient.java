@@ -26,6 +26,7 @@ import edu.mit.broad.genome.objects.MSigDBCatalogFile;
 import edu.mit.broad.genome.objects.MSigDBRelease;
 import edu.mit.broad.genome.objects.MSigDBSpecies;
 import edu.mit.broad.genome.objects.MSigDBVersion;
+import xapps.gsea.GseaFijiTabsApplicationFrame;
 
 /**
  * Fetches and parses the MSigDB HTTP/JSON catalogs: the MSigDB release catalog, and the
@@ -122,6 +123,8 @@ public class MSigDBCatalogClient {
         klog.debug("Fetching MSigDB catalog: {}", catalogUrl);
         URL url = URI.create(catalogUrl).toURL();
         URLConnection connection = url.openConnection();
+        String currVersion = GseaFijiTabsApplicationFrame.buildProps.getProperty("build.version", "not_found");
+        connection.setRequestProperty("GSEA-Client-Version", currVersion);
         connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
         connection.setReadTimeout(READ_TIMEOUT_MS);
         String json = IOUtils.toString(connection.getInputStream(), StandardCharsets.UTF_8);
