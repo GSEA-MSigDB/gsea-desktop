@@ -51,6 +51,7 @@ public class UpdateChecker {
     
                     URL url = URI.create(versionQueryString).toURL();
                     URLConnection connection = url.openConnection();
+                    connection.setRequestProperty("GSEA-Client-Version", currVersion);
                     connection.setConnectTimeout(10000);
                     connection.setReadTimeout(20000);
                     String versionCheckInfo = IOUtils.toString(connection.getInputStream(), (Charset) null);
